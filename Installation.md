@@ -4,3 +4,4 @@
 ## Installing Django
 ## Installing Apache
 ## Installing Paraview
+## Testing Installation

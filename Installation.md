@@ -6,7 +6,7 @@ You need to follow the steps carefully to be able to use all of the capabilities
 
 ## Fork the project
 
-$ git clone https://github.com/shf/ASC_Challenge.git
+`$ git clone https://github.com/shf/ASC_Challenge.git`
 
 ## Installing Python
 
@@ -14,10 +14,13 @@ We strongly recommend to use Linux or [Windows Subsystem for Linux](https://docs
 
 Create a virtual environment in your main folderfor this project. You can see the requirement list in the project main directory:
 
-`cd ASC_Challenge`
-`pip install virtualenv`
-`virtualenv venv`
-`source venv\bin\activate`
+`$ cd ASC_Challenge`
+
+`$ pip install virtualenv`
+
+`$ virtualenv venv`
+
+`$ source venv\bin\activate`
 
 ## Installing Django
 

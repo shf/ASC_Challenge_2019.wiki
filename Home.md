@@ -8,6 +8,6 @@ The development of Composites on Clouds is done completely using open-source too
 
 The use of open-source and popular tools in this project guarantees a user-friendly and easy-to-update platform, which can be further developed for research and industry purposes to accounts for more complex physics during the HPRTM processes.
 
-To start using CoC, please take a look at our test cases and (examples)[https://github.com/shf/ASC_Challenge/wiki/Examples].
+To start using CoC, please take a look at our [test cases and examples](https://github.com/shf/ASC_Challenge/wiki/Examples).
 
 If you have any further questions, please contact use using nasser@composites.ubc.com or shayan@composites.ubc.com. 

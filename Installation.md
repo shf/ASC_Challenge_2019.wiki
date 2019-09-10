@@ -24,7 +24,7 @@ We strongly recommend to use Linux or [Windows Subsystem for Linux](https://docs
 
 ## Installing Django
 
-`pip install django`
+`$ pip install django`
 
 ## Installing FEniCS
 
@@ -34,23 +34,23 @@ Since we are using a virtual environment, you cannot install `apt-get` to instal
 
 1. Download `ParaView-5.7.0-RC2-osmesa-MPI-Linux-Python3.7-64bit.tar.gz` for linux from [Paraview Website](https://www.paraview.org/download/)
 
-2. Extract the file to your `{$MainDirectory}` using `tar -xzvf ParaView-5.7.0-RC2-osmesa-MPI-Linux-Python3.7-64bit.tar.gz`
+2. Extract the file to your `{$MainDirectory}` using `$ tar -xzvf ParaView-5.7.0-RC2-osmesa-MPI-Linux-Python3.7-64bit.tar.gz`
 
-3. Rename the extracted folder to `ParaView-5.7.0` using `sudo mv ParaView-5.7.0-RC2-osmesa-MPI-Linux-Python3.7-64bit ParaView-5.7.0`
+3. Rename the extracted folder to `ParaView-5.7.0` using `$ sudo mv ParaView-5.7.0-RC2-osmesa-MPI-Linux-Python3.7-64bit ParaView-5.7.0`
 
 ## Installing Apache
 
 A useful instruction for setting up apache on wsl can be found [here](https://learn.getgrav.org/16/webservers-hosting/windows-subsystem-for-linux)
 
-1. install apache2 by: `sudo apt install apache2`
+1. install apache2 by: `$ sudo apt install apache2`
 
 Create a project folder for your websites. This folder needs to be outside of the WSL filesystem. We will use the following directory in this manual: `{$MainDirectory}/ApacheWeb/webroot`.
 
-2. `sudo ln -s {$MainDirectory}/ApacheWeb/webroot /var/www/webroot`
+2. `$ sudo ln -s {$MainDirectory}/ApacheWeb/webroot /var/www/webroot`
 
 For your future Grav sites to work properly, the Apache module rewrite needs to be enabled.
 
-3. `sudo a2enmod rewrite`
+3. `$ sudo a2enmod rewrite`
 
 ## Setting up Paraview visualizer server:
 

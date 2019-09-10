@@ -15,11 +15,8 @@ We strongly recommend to use Linux or [Windows Subsystem for Linux](https://docs
 Create a virtual environment in your main folderfor this project. You can see the requirement list in the project main directory:
 
 `$ cd ASC_Challenge`
-
 `$ pip install virtualenv`
-
 `$ virtualenv venv`
-
 `$ source venv\bin\activate`
 
 ## Installing Django

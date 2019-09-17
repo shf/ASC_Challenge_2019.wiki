@@ -4,7 +4,7 @@ In this section, we present 4 test cases and 2 examples to verify our tool and s
 
 The first analysis is an approximately 1D flow, which has the following 
 
-<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band.png" width="100" >
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band.png" align="middle" width="400" >
 
 To use this mesh in an analysis, first create one and in the `Mesh` section, upload `1D_band.unv` from [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band.unv).
 

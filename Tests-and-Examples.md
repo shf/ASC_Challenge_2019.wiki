@@ -4,7 +4,7 @@ In this section, we present 4 test cases and 2 examples to verify our tool and s
 
 The first analysis is an approximately 1D flow, which has the following 
 
-<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band.png" align="middle" width="400" alt="Geometry of 1D flow">
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band.png" align="middle" width="500" alt="Geometry of 1D flow">
 
 To use this mesh in an analysis, first create one and in the `Mesh` section, upload `1D_band.unv` from [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band.unv).
 
@@ -29,7 +29,7 @@ Click on `Go to results`. Composite on Clouds uses Paraview to visualize the res
 
 The 1D flow in a porous medium is governed by Darcy's equation. We can find the filling time by integrating the two sides of the equation. 
 
-![Filling time for 1D flow](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/Darcy_equation.png)
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/Darcy_equation.png" align="middle" width="500" alt="Filling time for 1D flow">
 
 Using the material properties mentioned above, the analytical filling time will be 2.25 seconds which is fairly similar to the filling time found with the code (2.11 seconds).
 
@@ -37,13 +37,13 @@ Using the material properties mentioned above, the analytical filling time will 
 
 The second analysis is a 2D simulation on a rectangle with anisotropic permeability. The geometry is:
 
-![Geometry of 2D rectangle](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle.png)
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle.png" align="middle" width="500" alt="Geometry of 2D rectangle">
 
 To use this mesh in an analysis, first create one and in the `Mesh` section, upload `2D_rectangle.unv` from [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle.unv).
 
 Now, assign 0.02 Pa.s for viscosity and create a preform with the following properties:
 
-![Preform properties](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/preform_properties.PNG)
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/preform_properties.PNG" align="middle" width="500" alt="Preform properties">
 
 In the `Section` page, assign the preform to `AllDomain` and set the `Rotate` value to `45` degrees. This will turn the preform 45 degrees with respect to the X-axis.
 
@@ -55,16 +55,17 @@ You should see a maximum of 525 control volumes. When the analysis is finished, 
 
 # Test case 3: Quarter of a disk
 
-![Geometry of 2D Disk](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/2D_quarterDisk.png)
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/2D_quarterDisk.png" align="middle" width="500" alt="Geometry of 2D Disk">
 
 To use this mesh in an analysis, first create one and in the `Mesh` section, upload `2D_quarterDisk.unv` from [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/2D_quarterDisk.unv).
 
 # 3D Semicircle
 
-![Geometry of 3D Semicircle](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_semicircle/3D_semicircle.PNG)
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_semicircle/3D_semicircle.PNG" align="middle" width="500" alt="Geometry of 3D Semicircle">
 
 # 3D B-Pillar
 
-![Geometry of 3D BiPillar](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/3D_B_Pillar.PNG | width=100)
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/3D_B_Pillar.PNG" align="middle" width="500" alt="Geometry of 3D BiPillar">
 
-![Flow characterization showing the resin fill pattern in a Bi Pillar with progressive fills of 25%, 50%, 75%](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/Actual_Test.PNG) depicted from [here](http://www.temp.speautomotive.com/SPEA_CD/SPEA2005/pdf/l/l3.pdf)
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/Actual_Test.PNG" align="middle" width="500" alt="Flow characterization showing the resin fill pattern in a Bi Pillar with progressive fills of 25%, 50%, 75%">
+ depicted from [here](http://www.temp.speautomotive.com/SPEA_CD/SPEA2005/pdf/l/l3.pdf)

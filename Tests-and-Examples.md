@@ -60,10 +60,10 @@ To use this mesh in an analysis, first create one and in the `Mesh` section, upl
 
 # 3D Semicircle
 
-![Geometry of 3D Semicircle](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_semicircle/3D_semicircle.png)
+![Geometry of 3D Semicircle](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_semicircle/3D_semicircle.PNG)
 
 # 3D B-Pillar
 
-![Geometry of 3D BiPillar](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/3D_B_Pillar.png)
+![Geometry of 3D BiPillar](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/3D_B_Pillar.PNG)
 
-![Flow characterization showing the resin fill pattern in a Bi Pillar with progressive fills of 25%, 50%, 75%](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/Actual_Test/Actual_Test.png) depicted from [here](http://www.temp.speautomotive.com/SPEA_CD/SPEA2005/pdf/l/l3.pdf)
+![Flow characterization showing the resin fill pattern in a Bi Pillar with progressive fills of 25%, 50%, 75%](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/Actual_Test/Actual_Test.PNG) depicted from [here](http://www.temp.speautomotive.com/SPEA_CD/SPEA2005/pdf/l/l3.pdf)

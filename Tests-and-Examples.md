@@ -42,7 +42,7 @@ To use this mesh in an analysis, first create one and in the `Mesh` section, upl
 
 Now, assign 0.02 Pa.s for viscosity and create a preform with the following properties:
 
-![Preform properties](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/preform_properties.png)
+![Preform properties](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/preform_properties.PNG)
 
 In the `Section` page, assign the preform to `AllDomain` and set the `Rotate` value to `45` degrees. This will turn the preform 45 degrees with respect to the X-axis.
 

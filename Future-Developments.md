@@ -10,6 +10,6 @@ This section contains possible improvements for future versions of Composites on
 1. Add 3-dimensional capabilities to the model
 2. Couple C++ tools in FEniCS for better runtime
 
-# User interface
+## User interface
 
 1. Add user handling capabilities to access and manage analyses

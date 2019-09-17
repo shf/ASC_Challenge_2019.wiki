@@ -3,7 +3,7 @@ In this section, we present 4 test cases and 2 examples to verify our tool and s
 # Test case 1: 1D flow
 
 The first analysis is an approximately 1D flow, which has the following 
-![Geometry of 1D band](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/band/1D_band.png)
+![Geometry of 1D band](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band.png)
 
 To use this mesh in an analysis, first create one and in the `Mesh` section, upload `1D_band.unv` from [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/band/band.unv).
 
@@ -26,7 +26,11 @@ Click on `Go to results`. Composite on Clouds uses Paraview to visualize the res
 
 ## Verification
 
-The 1D flow in a porous medium is governed by Darcy's equation. We can find the filling time by integrating the two sides of the equation. Using the material properties mentioned above, the analytical filling time will be 2.25 seconds which is fairly similar to the filling time found with the code (2.11 seconds).
+The 1D flow in a porous medium is governed by Darcy's equation. We can find the filling time by integrating the two sides of the equation. 
+
+![Filling time for 1D flow](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/Darcy_equation.png)
+
+Using the material properties mentioned above, the analytical filling time will be 2.25 seconds which is fairly similar to the filling time found with the code (2.11 seconds).
 
 # Square isotropic preform
 # Square orthotropic preform

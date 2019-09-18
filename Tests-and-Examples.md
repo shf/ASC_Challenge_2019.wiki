@@ -55,7 +55,7 @@ In the `Section` page, assign the preform to `AllDomain` and set the `Rotate` va
 
 Choose `Inlet` condition for the `corner` edge and `Wall` condition for the other four edges. The `Wall` condition prevents resin from going out of the domain, while the `Outlet` condition just reinforces pressure on the edge. Thus, you will have resin leakage on those boundaries. If you do not specify a value for the `Outlet` pressure, the solver assumes that the flow-front has zero gage pressure.
 
-Create a `Step` with default values and `Submit Job`. You should see a maximum of 525 control volumes. Since we do not reinforce any `Outlet` with `Wall` boundary condition, the velocity at corners will be very small and the analysis will terminate with the `Maximum Number of Idle iterations`. When the analysis is terminated with termination criteria other than the `Termination types` specified by the user, we show a cautious message on the screen. When the analysis is finished, go to the `Results` section. 
+Change the `End time` of the `Step` to 20000 seconds and `Output time step` to one second and create a `Step`. Then, submit the job in the next webpage. You should see a maximum of 525 control volumes. Since we do not reinforce any `Outlet` with `Wall` boundary condition, the velocity at corners will be very small and the analysis will terminate with the `Maximum Number of Idle iterations`. When the analysis is terminated with termination criteria other than the `Termination types` specified by the user, we show a cautious message on the screen. When the analysis is finished, go to the `Results` section. 
 
 Looking at the results, the filling time is similar to the results of [LIMS](https://www.ccm.udel.edu/software/lims-software/), which is a software for the simulation of liquid injection molding.
 
@@ -75,7 +75,11 @@ If you use the `2D_rectangle_EdgeInlet.unv` from [here](https://github.com/shf/A
 
 <img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/2D_quarterDisk.png" align="middle" width="300" alt="Geometry of 2D Disk">
 
-To use this mesh in an analysis, first create one and in the `Mesh` section, upload `2D_quarterDisk.unv` from [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/2D_quarterDisk.unv).
+To use this mesh in an analysis, first create one and in the `Mesh` section, upload `2D_quarterDisk_10-9.unv` from [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/2D_quarterDisk_10-9.unv). We have created two other files with different meshing for you to compare the effects of mesh-size on the runtime and the final results.
+
+After uploading the mesh, set the viscosity to 0.01 Pa.s and create a 2D preform with 0.01 m thickness and 0.2 fibre volume fraction. K11 and K22 are 1e-8 and K12 is zero. Assign the preform to the `AllDomain` section with zero rotation.
+
+For boundary condition, set `Wall` condition for `OX` and `OY`, zero `Pressure` for `Outlet`, and 100000 Pascal for `Inlet`. Without changing the default `Step` parameters, go to the next webpage and submit the job. The solver creates a message file during the analysis. This file contains an initialization report, a success message for each iteration, and a termination message. This file  
 
 # 3D Semicircle
 

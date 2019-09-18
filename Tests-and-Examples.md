@@ -33,9 +33,11 @@ The 1D flow in a porous medium is governed by Darcy's equation. We can find the 
 
 Using the material properties mentioned above, the analytical filling time will be 9 seconds which is fairly similar (error: 3%) to the filling time found by the code (2.11 seconds). The filling pattern and flow-front vs time are shown below.
 
-<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band_saturation.gif" align="middle" width="400" alt="Filling pattern">
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band_saturation.gif" align="middle" width="600" alt="Filling pattern">
 
-<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band_flowfront_vs_time.jpeg" align="middle" width="400" alt="Flow front vs time (in seconds)">
+
+
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band_flowfront_vs_time.jpeg" align="middle" width="600" alt="Flow front vs time (in seconds)">
 
 # Test case 2: Anisotropic permeability
 
@@ -59,9 +61,11 @@ Looking at the results, the filling time is similar to the results of [LIMS](htt
 
 The filling pattern and flow-front are shown in the following figures:
 
-<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle_saturation.gif" align="middle" width="400" alt="Filling pattern">
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle_saturation.gif" align="middle" width="600" alt="Filling pattern">
 
-<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle_flowfront_vs_time.jpeg" align="middle" width="400" alt="Flow front vs time (in seconds)">
+
+
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle_flowfront_vs_time.jpeg" align="middle" width="600" alt="Flow front vs time (in seconds)">
 
 For the anisotropic case, the flow front is an ellipse, extended along the rotated y-axis. Darcy's equation demonstrates that the ratio of 3 to 1 for permeability results in an aspect ratio of 1.7 to 1 between the semimajor and semiminor radii of ellipse. 
 

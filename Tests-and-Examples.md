@@ -8,7 +8,7 @@ The first analysis is an approximately 1D flow, which has the following
 
 To use this mesh in an analysis, first create one and in the `Mesh` section, upload `1D_band.unv` from [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band.unv).
 
-You should see the longside of the mesh in the X-direction. Confirm the mesh and set the viscosity to 0.01 Pa.s. Create a preform with 0.02 m thickness and 0.2 volume fraction. Set K11 to 1e-8 m^2 and K12 and K22 equal to zero to have a 1D diffusion problem and assign the created preform to `allDomain` with no rotation. Now, for boundary conditions, choose the `left` edge and assign an `Inlet` with 100000 pascals `Pressure`. Then, choose the `right` edge and assign a `Outlet` condition with zero pressure. The other edge-group '2sides' would have a 'Wall' boundary condition. You can modify the boundary condition if you have not assign it properly or you want to compare different cases. Now, create a `Step` with default parameters and proceed to `Submit` webpage. Check the details in the `Submit` section and `Submit job` if everything looks ok. You can move to previous sections for modifications. You can also download the `Configuration file` or `XML` file of the analysis in the `Submit` page.
+You should see the longside of the mesh in the X-direction. Confirm the mesh and set the viscosity to 0.01 Pa.s. Create a preform with 0.02 m thickness and 0.2 volume fraction of fibers (the volume fraction of resin is `1 - Phi`, which will be later used to compute the analytical solution for this problem). Set K11 to 1e-8 m^2 and K12 and K22 equal to zero to have a 1D diffusion problem and assign the created preform to `allDomain` with no rotation. Now, for boundary conditions, choose the `left` edge and assign an `Inlet` with 100000 pascals `Pressure`. Then, choose the `right` edge and assign a `Outlet` condition with zero pressure. The other edge-group '2sides' would have a 'Wall' boundary condition. You can modify the boundary condition if you have not assign it properly or you want to compare different cases. Now, create a `Step` with default parameters and proceed to `Submit` webpage. Check the details in the `Submit` section and `Submit job` if everything looks ok. You can move to previous sections for modifications. You can also download the `Configuration file` or `XML` file of the analysis in the `Submit` page.
 
 When the analysis is finished, you should see `All CVs are filled!`. We have different criteria for terminating the analysis. If you want all of the medium to be filled with resin, the termination criteria should be set to `Fill everywhere`, however, this might result in a stall analysis, if you end up with a dry region in the preform. To prevent this case, we use a threshold for the maximum number of stalled analysis, which is based on the change of saturation over consecutive iterations.
 
@@ -31,7 +31,11 @@ The 1D flow in a porous medium is governed by Darcy's equation. We can find the 
 
 <img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/Darcy_equation.png" align="middle" width="200" alt="Filling time for 1D flow">
 
-Using the material properties mentioned above, the analytical filling time will be 2.25 seconds which is fairly similar to the filling time found with the code (2.11 seconds).
+Using the material properties mentioned above, the analytical filling time will be 9 seconds which is fairly similar (error: 3%) to the filling time found by the code (2.11 seconds). The filling pattern and flow-front vs time are shown below.
+
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band_saturation.gif" align="middle" width="400" alt="Filling pattern">
+
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band_flowfront_vs_time.jpeg" align="middle" width="400" alt="Flow front vs time (in seconds)">
 
 # Test case 2: Anisotropic permeability
 
@@ -39,7 +43,7 @@ The second analysis is a 2D simulation on a rectangle with anisotropic permeabil
 
 <img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle.png" align="middle" width="500" alt="Geometry of 2D rectangle">
 
-To use this mesh in an analysis, first create one and in the `Mesh` section, upload `2D_rectangle.unv` from [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle.unv).
+To use this mesh in an analysis, first create one and in the `Mesh` section, upload `2D_rectangle_CornerInlet.unv` from [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle_CornerInlet.unv).
 
 Now, assign 0.02 Pa.s for viscosity and create a preform with the following properties:
 
@@ -47,15 +51,25 @@ Now, assign 0.02 Pa.s for viscosity and create a preform with the following prop
 
 In the `Section` page, assign the preform to `AllDomain` and set the `Rotate` value to `45` degrees. This will turn the preform 45 degrees with respect to the X-axis.
 
-Choose `Inlet` condition for the `left` edge and `Outlet` condition for the `right` edge. Set `Wall` conditions for the other two edges. The `Wall` condition prevents resin from going out of the domain, while the `Outlet` condition just reinforces pressure on the edge. Thus, you will have resin leakage on those boundaries. If you do not specify a value for the `Outlet` pressure, the solver assumes that the flow-front has zero gage pressure.
+Choose `Inlet` condition for the `corner` edge and `Wall` condition for the other four edges. The `Wall` condition prevents resin from going out of the domain, while the `Outlet` condition just reinforces pressure on the edge. Thus, you will have resin leakage on those boundaries. If you do not specify a value for the `Outlet` pressure, the solver assumes that the flow-front has zero gage pressure.
 
-Create a `Step` with default values and `Submit Job`. 
+Create a `Step` with default values and `Submit Job`. You should see a maximum of 525 control volumes. Since we do not reinforce any `Outlet` with `Wall` boundary condition, the velocity at corners will be very small and the analysis will terminate with the `Maximum Number of Idle iterations`. When the analysis is terminated with termination criteria other than the `Termination types` specified by the user, we show a cautious message on the screen. When the analysis is finished, go to the `Results` section. 
 
-You should see a maximum of 525 control volumes. When the analysis is finished, go to the `Results` section.
+Looking at the results, the filling time is similar to the results of [LIMS](https://www.ccm.udel.edu/software/lims-software/), which is a software for the simulation of liquid injection molding.
+
+The filling pattern and flow-front are shown in the following figures:
+
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle_saturation.gif" align="middle" width="400" alt="Filling pattern">
+
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle_flowfront_vs_time.jpeg" align="middle" width="400" alt="Flow front vs time (in seconds)">
+
+For the anisotropic case, the flow front is an ellipse, extended along the rotated y-axis. Darcy's equation demonstrates that the ratio of 3 to 1 for permeability results in an aspect ratio of 1.7 to 1 between the semimajor and semiminor radii of ellipse. 
+
+If you use the `2D_rectangle_EdgeInlet.unv` from [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_rectangle/2D_rectangle_EdgeInlet.unv). instead of the previous mesh and try to create a 1D flow by setting `left` edge as `Inlet` and `right` edge as `Outlet`, you will see that, eventually, the flow-front is 2D due to the anisotropy of the preform. 
 
 # Test case 3: Quarter of a disk
 
-<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/2D_quarterDisk.png" align="middle" width="400" alt="Geometry of 2D Disk">
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/2D_quarterDisk.png" align="middle" width="300" alt="Geometry of 2D Disk">
 
 To use this mesh in an analysis, first create one and in the `Mesh` section, upload `2D_quarterDisk.unv` from [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/2D_quarterDisk.unv).
 

@@ -79,7 +79,25 @@ To use this mesh in an analysis, first create one and in the `Mesh` section, upl
 
 After uploading the mesh, set the viscosity to 0.01 Pa.s and create a 2D preform with 0.01 m thickness and 0.2 fibre volume fraction. K11 and K22 are 1e-8 and K12 is zero. Assign the preform to the `AllDomain` section with zero rotation.
 
-For boundary condition, set `Wall` condition for `OX` and `OY`, zero `Pressure` for `Outlet`, and 100000 Pascal for `Inlet`. Without changing the default `Step` parameters, go to the next webpage and submit the job. The solver creates a message file during the analysis. This file contains an initialization report, a success message for each iteration, and a termination message. This file  
+For boundary condition, set `Wall` condition for `OX` and `OY`, zero `Pressure` for `Outlet`, and 100000 Pascal for `Inlet`. Without changing the default `Step` parameters, go to the next webpage and submit the job. The solver creates a message file during the analysis. This file contains an initialization report, a success message for each iteration, and a termination message. You can use this file for debugging purposes.
+
+Moreover, the `Flow-Front file` is a zip file that contains a `.pvd` and another `.vtu` files, which can be processed via Paraview. `P-S-V file` is a `.xdmf` file that contains pressure distribution, saturation, and velocity profile.
+
+The analytical fill time for a radial divergent flow with a constant pressure boundary condition is shown in the figure below:
+
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/analytical_results1.png" align="middle" width="600" alt="Constant pressure boundary condition analytical form">
+
+For the current analysis, the filling time is 39.95 seconds, which is similar to the computational results.
+
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/2D_quarterDisk_flowfront_vs_time_pressure.png" align="middle" width="600" alt="Constant pressure computational">
+
+If we change the `Inlet` boundary condition to velocity, for example, a flow rate of 0.01 m^3/s, then the analytical filling time is 2.50 seconds for a quarter disk based on the following equations:
+
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/analytical_results2.png" align="middle" width="600" alt="constant flow rate boundary condition analytical form">
+
+Which is similar to the computational results:
+
+ <img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/2D_quarterDisk/2D_quarterDisk_flowfront_vs_time_velocity.png" align="middle" width="600" alt="Constant velocity">
 
 # 3D Semicircle
 
@@ -87,9 +105,18 @@ For boundary condition, set `Wall` condition for `OX` and `OY`, zero `Pressure` 
 
 # 3D B-Pillar
 
+The final 3D demonstration shows the filling of a B-pillar of a car for the prediction of the fill time. Upload `3D_B_Pillar.unv` mesh available [here](https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/3D_B_Pillar.unv).
+
+The mesh looks like below:
+
 <img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/3D_B_Pillar.PNG" align="middle" width="400" alt="Geometry of 3D BiPillar">
 
+We are going to use different tools in Composites on Clouds in this example. First, create a resin with 0.01 Pa.s viscosity.
+
+Create `Preform_1` with 0.02 m thickness, 0.4 volume fraction, and `1e-10` for K11 and K22. For `Preform_2` set 0.01 m thickness and the same volume fraction and `1e-11` for K11 and K22. Assign `Preform_1` to the `Face` section and `Preform_2` to the `right_side` and `Left_side`. 
+
+`right` and `left` edges are `Wall`. `bot` edge is an `Inlet` with 100000 Pascals for pressure and `top` edge is an `Oulet` with zero pressure. Keep the `Step` properties to default values and `Submit` the job. You should see 978 cells which will be filled in .. seconds. The filling pattern and flow-front at different time-steps are shown in the following figure:
+
 <img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/Actual_Test.PNG" align="middle" width="400" alt="Flow characterization showing the resin fill pattern in a Bi Pillar with progressive fills of 25%, 50%, 75%">
- 
 
 depicted from [here](http://www.temp.speautomotive.com/SPEA_CD/SPEA2005/pdf/l/l3.pdf)

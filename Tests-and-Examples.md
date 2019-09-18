@@ -115,7 +115,7 @@ We are going to use different tools in Composites on Clouds in this example. Fir
 
 Create `Preform_1` with 0.02 m thickness, 0.4 volume fraction, and `1e-10` for K11 and K22. For `Preform_2` set 0.01 m thickness and the same volume fraction and `1e-11` for K11 and K22. Assign `Preform_1` to the `Face` section and `Preform_2` to the `right_side` and `Left_side`. 
 
-`right`, `top`, and `left` edges are `Wall`. `bot` edge is an `Inlet` with 100000 Pascals for pressure. Keep the `Step` properties to default values and `Submit` the job. You should see 978 cells which will be filled in .. seconds. The filling pattern and flow-front at different time-steps are shown in the following figure:
+`right`, `top`, and `left` edges are `Wall`. `bot` edge is an `Inlet` with 100000 Pascals for pressure. Keep the `Step` properties to default values and `Submit` the job. You should see 978 cells which will be filled in 250 seconds. The filling pattern and flow-front at different time-steps are shown in the following figure:
 
 <img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/3D_B_Pillar_saturation.gif" align="middle" width="600" alt="B pillar Flow pattern">
 

@@ -31,7 +31,7 @@ The 1D flow in a porous medium is governed by Darcy's equation. We can find the 
 
 <img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/Darcy_equation.png" align="middle" width="200" alt="Filling time for 1D flow">
 
-Using the material properties mentioned above, the analytical filling time will be 9 seconds which is fairly similar (error: 3%) to the filling time found by the code (2.11 seconds). The filling pattern and flow-front vs time are shown below.
+Using the material properties mentioned above, the analytical filling time will be 9 seconds which is fairly similar (error: 3%) to the filling time found by the code (8.78 seconds). The filling pattern and flow-front vs time are shown below.
 
 <img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/1D_band/1D_band_saturation.gif" align="middle" width="600" alt="Filling pattern">
 

@@ -17,3 +17,9 @@ In the CV-FEM method, the domain is discretized with finite elements and after t
 # Distribution layer
 
 In many RTM methods, a distribution layer is used on top of the actual preform to help in the flow process. Composite on Clouds uses an averaging method to find the permeability of the domain, considering the permeability and thickness of each preform in each section.
+
+# High-pressure contour
+
+In high-pressure RTM, the pressure in some points of the preform might exceed a maximum value and some layers of preform fabric would move due to this high pressure. In order to help the designer to optimize the preform geometry and eliminate fibre wash, we added a high-pressure profile contour to the outputs of each analysis. By analyzing this contour, the designer can find the high-pressure points and change the geometry in such a way to reduce the pressure in those regions. The following figure shows the high-pressure distribution in a b-pillar composite part (similar to the test-case mentioned [here](https://github.com/shf/ASC_Challenge/wiki/Tests-and-Examples)). 
+
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/3D_B_Pillar_highpressure.jpeg" align="middle" width="600" alt="Highest pressure during mold filling (Pascals)">

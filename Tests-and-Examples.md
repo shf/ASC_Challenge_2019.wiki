@@ -101,7 +101,17 @@ Which is similar to the computational results:
 
 # 3D Semicircle
 
+The semicircular part is a test case in chapter 8 of [Process modeling in composite manufacturing](https://content.taylorfrancis.com/books/download?dac=C2016-0-95664-0&isbn=9781466580565&format=googlePreviewPdf). The region B is an isotropic fabric preform with a low permeability and region A is the same preform with a distribution medium so that the effective in-plane permeability of region A is higher than region B. There are two point-gates to inject the resin and the pressure differential between the inlet and exit is 100000 Pascals. The resin viscosity is constant and equal to 0.1 Pa.s. Part thickness is 0.005 m and fibre volume fraction is 0.4.
+
 <img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_semicircle/3D_semicircle.PNG" align="middle" width="400" alt="Geometry of 3D Semicircle">
+
+More information about the meshing and location of gates and the vent is shown in the following figure, which is depicted from [Process modeling in composite manufacturing](https://content.taylorfrancis.com/books/download?dac=C2016-0-95664-0&isbn=9781466580565&format=googlePreviewPdf)
+
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_semicircle/3D_semicircle_frombook.PNG" align="middle" width="400" alt="Geometry of 3D Semicircle 2">
+
+As is shown in the following figure, resin fills the outer region very fast (less than 200 seconds) and arrives at the ventilation point in 693 seconds, which is fairly similar to the results of LIMS software 671 seconds(reported in Process modeling in composite manufacturing)
+
+<img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_semicircle/3D_semicircle_flowfront.jpeg" align="middle" width="400" alt="Flow front in the 3D semi circle">
 
 # 3D B-Pillar
 
@@ -113,7 +123,7 @@ The mesh looks like below:
 
 We are going to use different tools in Composites on Clouds in this example. First, create a resin with 0.01 Pa.s viscosity.
 
-Create `Preform_1` with 0.02 m thickness, 0.4 volume fraction, and `1e-10` for K11 and K22. For `Preform_2` set 0.01 m thickness and the same volume fraction and `1e-11` for K11 and K22. Assign `Preform_1` to the `Face` section and `Preform_2` to the `right_side` and `Left_side`. 
+Create `Preform_1` with 0.02 m (the actual b-pillars are usually between 8 mm to 1.5 mm thick) thickness, 0.4 volume fraction, and `1e-10` for K11 and K22. For `Preform_2` set 0.01 m thickness and the same volume fraction and `1e-11` for K11 and K22. Assign `Preform_1` to the `Face` section and `Preform_2` to the `right_side` and `Left_side`. 
 
 `right`, `top`, and `left` edges are `Wall`. `bot` edge is an `Inlet` with 100000 Pascals for pressure. Keep the `Step` properties to default values and `Submit` the job. You should see 978 cells which will be filled in 250 seconds. The filling pattern and flow-front at different time-steps are shown in the following figure:
 
@@ -121,6 +131,9 @@ Create `Preform_1` with 0.02 m thickness, 0.4 volume fraction, and `1e-10` for K
 
 <img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/3D_B_Pillar_flowfront.jpeg" align="middle" width="600" alt="B pillar fill time">
 
+Observing the resin injection process in a b-pillar section shows quite similar flow pattern, which is shown below:
+
 <img src="https://github.com/shf/ASC_Challenge/blob/master/TestMeshes/3D_B_Pillar/Actual_Test.PNG" align="middle" width="400" alt="Flow characterization showing the resin fill pattern in a Bi Pillar with progressive fills of 25%, 50%, 75%">
 
-depicted from [here](http://www.temp.speautomotive.com/SPEA_CD/SPEA2005/pdf/l/l3.pdf)
+The figure is depicted from [here](http://www.temp.speautomotive.com/SPEA_CD/SPEA2005/pdf/l/l3.pdf). Our next step is to find the material configuration and geometrical design from an experimental test and compare the flow-front pattern as well as pressure distribution and filling time to verify the model for an actual b-pillar test.
+

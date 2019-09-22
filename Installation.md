@@ -118,24 +118,24 @@ ake sure you have ParaView-5.7.0 directory
 
 3. Configure Apache httpd for use with ParaViewWeb:
 * create a file named  `proxy.txt` in a directory at main folder named `{$MainDirectory}/ApacheWeb/mapping/proxy.txt` by following commands (make sure you are at the project's main directory):
-* `sudo mkdir -p {$MainDirectory}/ApacheWeb/mapping`
+* `$ sudo mkdir -p {$MainDirectory}/ApacheWeb/mapping`
 * go to mapping directory and create a file named proxy.txt
-* `sudo touch proxy.txt`
+* `$ sudo touch proxy.txt`
 
 run following commands and replace `{$pvw-user}` with your ubuntu username:
 
-* `sudo groupadd mappingfileusers`
-* `sudo usermod -a -G mappingfileusers {$pvw-user}`
-* `newgrp mappingfileusers`
-* `sudo usermod -a -G mappingfileusers daemon`
-* `sudo chgrp mappingfileusers ApacheWeb/mapping/proxy.txt`
-* `sudo chmod 660 ApacheWeb/mapping/proxy.txt`
+* `$ sudo groupadd mappingfileusers`
+* `$ sudo usermod -a -G mappingfileusers {$pvw-user}`
+* `$ newgrp mappingfileusers`
+* `$ sudo usermod -a -G mappingfileusers daemon`
+* `$ sudo chgrp mappingfileusers ApacheWeb/mapping/proxy.txt`
+* `$ sudo chmod 660 ApacheWeb/mapping/proxy.txt`
 
 ### adding a virtual host to apache:
 
 * create a virtual host configuration:
-- `sudo touch /etc/apache2/sites-available/001-pvw.conf`
-- `sudo nano /etc/apache2/sites-available/001-pvw.conf`
+- `$ sudo touch /etc/apache2/sites-available/001-pvw.conf`
+- `$ sudo nano /etc/apache2/sites-available/001-pvw.conf`
 * create two files `{$MainDirectory}/ApacheWeb/error.log` and `{$MainDirectory}/ApacheWeb/access.log`
 * replace following content within the file:
 make sure you replace `{$MainDirectory}` to main directory.
@@ -198,9 +198,9 @@ make sure you replace `{$MainDirectory}` to main directory.
 `AcceptFilter http none`
 
 * Then enable the virtual host you created above and restart Apache
-- `sudo a2ensite 001-pvw.conf`
-- `sudo a2dissite 000-default.conf`
-- `sudo service apache2 restart`
+- `$ sudo a2ensite 001-pvw.conf`
+- `$ sudo a2dissite 000-default.conf`
+- `$ sudo service apache2 restart`
 
 ## Install and run Celery
 
@@ -211,7 +211,7 @@ https://github.com/celery/celery/tree/master/examples/django
 
 requirements:
 
-`pip install django-celery-results`
+`$ pip install django-celery-results`
 ## In a production environment you’ll want to run the worker in the background as a daemon - see Daemonization 
 
 #Redis : message broker:
@@ -220,7 +220,7 @@ https://docs.celeryproject.org/en/latest/getting-started/brokers/redis.html#brok
 `sudo apt-get install redis-server`
 `sudo service redis-server start`   \\\ sudo service redis-server  {start|stop|restart|force-reload|status}
 
-`pip install -U "celery[redis]"`
+`$ pip install -U "celery[redis]"`
 
 run the server: `celery -A ASC_Project worker -l info`
 
@@ -229,14 +229,15 @@ https://stackoverflow.com/questions/38267525/how-to-make-celery-worker-return-re
 ### Monitoring tasks:
 supervisor version: 3.3.1
 
-`sudo apt-get install supervisor`
+`$ sudo apt-get install supervisor`
 https://pinoylearnpython.com/django-celery-with-real-time-monitoring-tasks-using-flower/
 
 ## Testing Installation
 
 You can run the server using the following code, however, do not run the server before you install all prerequisite:
 
-`cd ASC_Project`
+`$ cd ASC_Project`
+
 `$ python3 manage.py runserver`
 
 Move to `http://127.0.0.1:8000/` and run a simple test case to check whether the local host works as it should.

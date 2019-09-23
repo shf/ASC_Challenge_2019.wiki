@@ -217,12 +217,13 @@ requirements:
 #Redis : message broker:
 https://docs.celeryproject.org/en/latest/getting-started/brokers/redis.html#broker-redis
 
-`sudo apt-get install redis-server`
-`sudo service redis-server start`   \\\ sudo service redis-server  {start|stop|restart|force-reload|status}
+`$ sudo apt-get install redis-server`
+
+`$ sudo service redis-server start`   \\\ sudo service redis-server  {start|stop|restart|force-reload|status}
 
 `$ pip install -U "celery[redis]"`
 
-run the server: `celery -A ASC_Project worker -l info`
+run the server: `$ celery -A ASC_Project worker -l info`
 
 https://stackoverflow.com/questions/38267525/how-to-make-celery-worker-return-results-from-task
 

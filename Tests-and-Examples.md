@@ -53,7 +53,7 @@ Now, assign 0.02 Pa.s for viscosity and create a preform with the following prop
 
 In the `Section` page, assign the preform to `AllDomain` and set the `Rotate` value to `45` degrees. This will turn the preform 45 degrees with respect to the X-axis.
 
-Choose `Inlet` condition for the `corner` edge and `Wall` condition for the other four edges. The `Wall` condition prevents resin from going out of the domain, while the `Outlet` condition just reinforces pressure on the edge. Thus, you will have resin leakage on those boundaries. If you do not specify a value for the `Outlet` pressure, the solver assumes that the flow-front has zero gage pressure.
+Choose `Inlet` condition for the `corner` edge with 100000 Pascals pressure and `Wall` condition for the other four edges. The `Wall` condition prevents resin from going out of the domain, while the `Outlet` condition just reinforces pressure on the edge. Thus, you will have resin leakage on those boundaries. If you do not specify a value for the `Outlet` pressure, the solver assumes that the flow-front has zero gage pressure.
 
 Change the `End time` of the `Step` to 20000 seconds and `Output time step` to one second and create a `Step`. Then, submit the job in the next webpage. You should see a maximum of 525 control volumes. Since we do not reinforce any `Outlet` with `Wall` boundary condition, the velocity at corners will be very small and the analysis will terminate with the `Maximum Number of Idle iterations`. When the analysis is terminated with termination criteria other than the `Termination types` specified by the user, we show a cautious message on the screen. When the analysis is finished, go to the `Results` section. 
 

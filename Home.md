@@ -14,4 +14,6 @@ To look at the code and develop your own models, take a look at our [installatio
 
 If you like to know more about the theory behind the numerical model, read the [Theoretical Background](To look at the code and develop your own models, take a look at our [installation page](https://github.com/shf/ASC_Challenge/wiki/Theoretical-Background)
 
+For a quick presentation of the software and its capabilities, look at [our youtube video](https://youtu.be/jjIqq_wp4B0)
+
 If you have any further questions, please contact use using nasser@composites.ubc.com or shayan@composites.ubc.com. 

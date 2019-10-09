@@ -20,15 +20,25 @@ We strongly recommend to use Linux or [Windows Subsystem for Linux](https://docs
 
 `$ virtualenv venv`
 
+if you are using mac os, you cannot create a virtual environment with the command above, instead, use:
+
+`$ python3 -m venv venv`
+
 `$ source venv\bin\activate`
 
 ## Installing Django
 
-`$ pip install django`
+For installing Django and other packages, use the following command inside the virtual environment:
+
+`$ pip3 install -r requirements.txt`
 
 ## Installing FEniCS
 
 Since we are using a virtual environment, you cannot install `apt-get` to install FEniCS on your system. We strongly recommend you to follow the *Development Version* installation [here](https://fenics.readthedocs.io/en/latest/installation.html#development-version)
+
+If you are using mac os, for compiling and installing DOLFIN, you need to install some pre-requisites. For more information look at [here](https://fenicsproject.org/docs/dolfin/dev/python/installation.html)
+
+You can install all of the packages with [Homebrew package manager](https://brew.sh/)
 
 ## Installing Paraview
 
@@ -219,7 +229,15 @@ https://docs.celeryproject.org/en/latest/getting-started/brokers/redis.html#brok
 
 `$ sudo apt-get install redis-server`
 
+or if you are using mac os and Homebrew package manager:
+
+`$ brew install redis`
+
 `$ sudo service redis-server start`   \\\ sudo service redis-server  {start|stop|restart|force-reload|status}
+
+if you installed `redis` with Homebrew:
+
+`$ brew service redis-server start`
 
 `$ pip install -U "celery[redis]"`
 
